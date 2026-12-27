@@ -3,13 +3,14 @@ set -euo pipefail
 tag="$GITHUB_REF_NAME"
 version="${tag#tvcast-}"
 server=https://tvcast.wangxu.dev
+read -r nightly base < .github/tvcast-nightly
 if gh release view "$tag" >/dev/null 2>&1; then
   gh release download "$tag" --pattern yt-dlp --pattern yt-dlp.sha256 --clobber
   sha256sum --check yt-dlp.sha256
 else
   sha256sum yt-dlp > yt-dlp.sha256
   gh release create "$tag" yt-dlp yt-dlp.sha256 --verify-tag --latest \
-    --title "TVCast engine $version" --notes "TVCast zipapp based on yt-dlp $UPSTREAM_VERSION with bundled EJS. Compare changes: https://github.com/$GITHUB_REPOSITORY/compare/yt-dlp:yt-dlp:$UPSTREAM_VERSION...$GITHUB_SHA"
+    --title "TVCast engine $version" --notes "TVCast zipapp with bundled EJS. Base: [yt-dlp Nightly $nightly](https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/tag/$nightly). [TVCast changes](https://github.com/$GITHUB_REPOSITORY/compare/$base...$GITHUB_SHA)"
 fi
 hash=$(sha256sum yt-dlp | cut -d' ' -f1)
 audience="$server/api/publish/engine/$version/$hash"
