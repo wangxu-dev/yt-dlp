@@ -3,13 +3,17 @@ on:
   push:
     tags: ['tvcast-*']
 
-permissions:
-  contents: write
-  id-token: write
+permissions: {}
+concurrency:
+  group: tvcast-engine-release
+  cancel-in-progress: false
 
 jobs:
   publish:
     if: github.repository == 'wangxu-dev/yt-dlp'
+    permissions:
+      contents: write # Create the tagged engine release and upload its assets.
+      id-token: write # Authenticate the R2 mirror upload without a stored secret.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
