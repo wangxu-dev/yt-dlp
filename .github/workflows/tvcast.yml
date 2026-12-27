@@ -10,6 +10,7 @@ concurrency:
 
 jobs:
   publish:
+    name: Publish TVCast engine
     if: github.repository == 'wangxu-dev/yt-dlp'
     permissions:
       contents: write # Create the tagged engine release and upload its assets.
